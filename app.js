@@ -11,7 +11,7 @@ const store={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},
 
 /* ---------------- content ---------------- */
 // Add more as [label, url]. They show up when the Follow pill opens.
-const SOCIALS=[['LinkedIn','https://www.linkedin.com/in/vihaan-sengupta-b51994428/'],['Email','mailto:'+['vihaansengupta2011','gmail.com'].join('@')],['Medium','https://medium.com/@v3rse1'],['Journalism','journalism.html']];
+const SOCIALS=[['LinkedIn','https://www.linkedin.com/in/vihaan-sengupta-b51994428/'],['Email','mailto:'+['vihaansengupta2011','gmail.com'].join('@')],['Medium','https://medium.com/@v3rse1'],['Journalism','journalism.html'],['Resume','Vihaan_Sengupta_Resume.pdf']];
 const SHARDS=[
  {b:'1M+',s:'views on my what-if science videos'},
  {b:'Hobbi',s:'a 30-second ad for a social games app. Paid client work.'},
@@ -95,7 +95,7 @@ const facts=$$('.fact');
 // camera rig: each stage's contents sit in a layer that tilts toward the mouse
 ST.slice(0,4).forEach(s=>{const r=document.createElement('div');r.className='rig';while(s.el.firstChild)r.appendChild(s.el.firstChild);s.el.appendChild(r);s.rig=r});
 {const g=$('#gate'),r=document.createElement('div');r.className='rig grig';[...g.querySelectorAll('.hint,.prompt,.mark')].forEach(e=>r.appendChild(e));g.insertBefore(r,$('#skip'));ST.gateRig=r}
-$('#soc').innerHTML=SOCIALS.map(s=>`<a href="${esc(s[1])}"${s[1].endsWith('.html')?' data-save':s[1].startsWith('http')?' target="_blank" rel="noopener"':''}>${esc(s[0])}</a>`).join('');
+$('#soc').innerHTML=SOCIALS.map(s=>`<a href="${esc(s[1])}"${s[1].endsWith('.html')?' data-save':/^http|\.pdf$/.test(s[1])?' target="_blank" rel="noopener"':''}>${esc(s[0])}</a>`).join('');
 $('#navlist').innerHTML=NAV.map((n,i)=>`<li><button data-go="${i}">${esc(n[0])}<span>${i+1}</span></button></li>`).join('')+'<li><a href="journalism.html" data-save>Journalism portfolio<span>Page</span></a></li><li><a href="journalism.html#contact" data-save>Contact<span>Page</span></a></li><li><button id="snd">Sound<span id="sndS"></span></button></li>';
 
 /* ---------------- sound ---------------- */
@@ -455,13 +455,17 @@ const IC={
  em:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>',
  yt:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7.6v8.8l7.4-4.4z" fill="#fff"/></svg>',
  md:'<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><ellipse cx="7.2" cy="12" rx="5" ry="5.2"/><ellipse cx="15.7" cy="12" rx="2.5" ry="4.9"/><ellipse cx="20.6" cy="12" rx=".95" ry="4.4"/></svg>',
+ nw:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h13v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v9.5a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg>',
+ cv:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8.5L19 7.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M8.5 12.5h7M8.5 16h5"/></svg>',
  tv:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.5"/><path d="M8.5 21.5h7M10.5 9.8v5.4l4.4-2.7z"/></svg>'};
 const FOLLOW=[['li','#0a66c2','LinkedIn','Vihaan Sengupta','https://www.linkedin.com/in/vihaan-sengupta-b51994428/'],
  ['em','#e0301f','Email',['vihaansengupta2011','gmail.com'].join('@'),'mailto:'+['vihaansengupta2011','gmail.com'].join('@')],
  ['yt','#ff0033','AVtv on YouTube','@AmadorValleyTV','https://www.youtube.com/@AmadorValleyTV'],
  ['md','#141414','Medium','@v3rse1','https://medium.com/@v3rse1'],
- ['tv','#24504a','Journalism portfolio','My best segments','journalism.html']];
-$('#flinks').innerHTML=FOLLOW.map((f,i)=>`<a href="${esc(f[4])}" style="--i:${i}"${f[4].endsWith('.html')?' data-save':f[4].startsWith('http')?' target="_blank" rel="noopener"':''}><span class="fic" style="background:${f[1]}">${IC[f[0]]}</span><span><b>${esc(f[2])}</b><small>${esc(f[3])}</small></span><svg class="fa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>`).join('');
+ ['tv','#24504a','Journalism portfolio','My best segments','journalism.html'],
+ ['nw','#b3262d','Amador Valley Today','My staff page','https://www.amadorvalleytoday.org/staff_name/vihaan-sengupta/'],
+ ['cv','#e8806a','Resume','One page, PDF','Vihaan_Sengupta_Resume.pdf']];
+$('#flinks').innerHTML=FOLLOW.map((f,i)=>`<a href="${esc(f[4])}" style="--i:${i}"${f[4].endsWith('.html')?' data-save':/^http|\.pdf$/.test(f[4])?' target="_blank" rel="noopener"':''}><span class="fic" style="background:${f[1]}">${IC[f[0]]}</span><span><b>${esc(f[2])}</b><small>${esc(f[3])}</small></span><svg class="fa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>`).join('');
 function openFollow(x,y){
  x=x??innerWidth/2;y=y??innerHeight/2;
  const b=document.createElement('i');b.className='burst';b.style.left=x+'px';b.style.top=y+'px';document.body.appendChild(b);setTimeout(()=>b.remove(),900);
