@@ -42,27 +42,36 @@ body[data-m="2"] #glow,body[data-m="3"] #glow,body[data-m="5"] #glow{opacity:.08
 #gate{position:fixed;inset:0;z-index:20;cursor:crosshair;transition:opacity .6s}
 #gate.off{opacity:0;pointer-events:none}
 #trail{position:absolute;inset:0;width:100%;height:100%}
-#gate .prompt{position:absolute;left:50%;top:50%;translate:-50% -50%;text-align:center;pointer-events:none;color:#fff}
+#gate::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 50% 46% at 50% 44%,#06221d99,#06221d40 55%,transparent 78%)}
+#gate .prompt{position:absolute;left:50%;top:calc(50% - min(46vw,360px) * .37 - 22px);translate:-50% -100%;text-align:center;pointer-events:none;color:#fff;text-shadow:0 2px 24px #062a24cc,0 1px 3px #062a2499}
 #gate .grig>*{opacity:0;transition:opacity .9s ease}#gate.ready .grig>*{opacity:1}
-#gate .prompt b{display:block;font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.3em}
-#gate .prompt span{display:block;margin-top:8px;font-size:13px;opacity:.75}
-#gate .prompt em{position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap;font-family:var(--serif);font-style:italic;font-size:30px;opacity:0;transition:opacity .2s}
+#gate .prompt b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(44px,6vw,72px);line-height:1;letter-spacing:-.01em;white-space:nowrap}
+#gate .prompt span{display:block;margin-top:10px;font-size:clamp(15px,1.3vw,17px);font-weight:500;opacity:.92}
+#gate .prompt em{position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap;font-family:var(--serif);font-style:italic;font-size:clamp(44px,6vw,72px);opacity:0;transition:opacity .2s}
 #gate .prompt b,#gate .prompt span{transition:opacity .2s}
 #gate.armed .prompt b,#gate.armed .prompt span{opacity:0}#gate.armed .prompt em{opacity:1}
 #gate svg.hint{position:absolute;left:50%;top:50%;width:min(46vw,360px);height:min(46vw,360px);translate:-50% -50%;pointer-events:none;overflow:visible}
-#gate svg.hint path{fill:none;stroke:#ffffffa0;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:5 12;animation:march 1.2s linear infinite}
+#gate svg.hint{filter:drop-shadow(0 0 12px #ffffffcc) drop-shadow(0 3px 18px #031a16)}
+#gate svg.hint path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#gate svg.hint .g{stroke:#ffffffb0;stroke-width:4;stroke-dasharray:6 12;animation:march 1.2s linear infinite}
+#gate svg.hint .d{stroke:#fff;stroke-width:7;stroke-dasharray:1;stroke-dashoffset:1;animation:vdraw 2.4s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes vdraw{0%{stroke-dashoffset:1;opacity:1}62%{stroke-dashoffset:0;opacity:1}85%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:1;opacity:0}}
 #gate svg.hint circle{fill:#fff}
+#gate.armed svg.hint{opacity:0;transition:opacity .2s}
+@media (prefers-reduced-motion:reduce){#gate svg.hint .d{animation:none;stroke-dashoffset:0}}
 @keyframes march{to{stroke-dashoffset:-34}}
 #gate .mark{position:absolute;left:3.5vw;bottom:2vh;font-family:var(--serif);font-size:clamp(70px,11vw,170px);line-height:1;color:#ffffffe0;pointer-events:none;letter-spacing:-.02em}
 #gate .mark .sw{font-family:var(--swash);font-size:1.2em;margin-right:-.04em}
 #gate .skip{position:absolute;right:4vw;bottom:5vh;font-size:14px;color:#fff;padding:12px 18px;border-radius:999px;background:#ffffff26}
+#gate .prompt .ht{display:none}@media (hover:none){#gate .prompt .hm{display:none}#gate .prompt .ht{display:block}#gate .skip .kb{display:none}}
+@media (hover:hover){#gate .skip .tp{display:none}}
 </style>
 <div id="gate">
   <canvas id="trail"></canvas>
-  <svg class="hint" viewBox="0 0 300 300" aria-hidden="true"><path d="M40 40 L150 260 L260 40"/><circle r="6"><animateMotion dur="2.4s" repeatCount="indefinite" path="M40 40 L150 260 L260 40"/></circle></svg>
-  <div class="prompt"><b>DRAW A V</b><span>Click and drag</span><em>Now let go</em></div>
+  <svg class="hint" viewBox="0 0 300 300" aria-hidden="true"><path class="g" d="M40 40 L150 260 L260 40"/><path class="d" pathLength="1" d="M40 40 L150 260 L260 40"/><circle r="10"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.62;1" calcMode="linear" path="M40 40 L150 260 L260 40"/></circle></svg>
+  <div class="prompt"><b>Draw a V</b><span class="hm">Click and drag along the line</span><span class="ht">Trace it with your finger</span><em>Now let go</em></div>
   <div class="mark" aria-hidden="true"><span class="sw">V</span>ihaan</div>
-  <button class="skip" id="skip">or press Enter</button>
+  <button class="skip" id="skip"><span class="kb">or press Enter</span><span class="tp">Skip</span></button>
 </div>
 
 <style>

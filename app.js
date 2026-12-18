@@ -100,13 +100,18 @@ $('#navlist').innerHTML=NAV.map((n,i)=>`<li><button data-go="${i}">${esc(n[0])}<
 
 /* ---------------- sound ---------------- */
 const SFX={shatter:'assets/sfx/shatter.mp3',whoosh:'assets/sfx/whoosh.mp3',click:'assets/sfx/click.mp3',close:'assets/sfx/close.mp3'};
-const VOL={shatter:.55,whoosh:.42,click:.32,close:.28};
+const VOL={shatter:.9,whoosh:.42,click:.32,close:.28};
 let actx=null,soundOn=store.lget('vs-sound')!=='off';const raw={},buf={};
 for(const k in SFX)fetch(SFX[k]).then(r=>r.ok?r.arrayBuffer():null).then(a=>{if(!a)return;raw[k]=a;if(actx)dec(k)}).catch(()=>{});
 function dec(k){if(!raw[k]||buf[k])return;const a=raw[k];raw[k]=null;try{actx.decodeAudioData(a,b=>buf[k]=b,()=>{})}catch(e){}}
-function unlock(){if(actx)return;try{actx=new(window.AudioContext||window.webkitAudioContext)();for(const k in raw)dec(k)}catch(e){}}
-addEventListener('pointerdown',unlock,{capture:true});addEventListener('keydown',unlock,{capture:true});
-function sfx(k){if(!soundOn||!actx||!buf[k])return;try{if(actx.state==='suspended')actx.resume();const s=actx.createBufferSource();s.buffer=buf[k];const g=actx.createGain();g.gain.value=VOL[k];s.connect(g);g.connect(actx.destination);s.start()}catch(e){}}
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){} // iPhone: play even with the ringer on silent
+function mkctx(){if(actx)return;try{actx=new(window.AudioContext||window.webkitAudioContext)();for(const k in raw)dec(k)}catch(e){}}
+let primed=false;
+function unlock(){mkctx();if(!actx)return;try{if(actx.state!=='running')actx.resume();
+ if(!primed){primed=true;const b=actx.createBuffer(1,1,22050),s=actx.createBufferSource();s.buffer=b;s.connect(actx.destination);s.start(0)}}catch(e){}}
+mkctx(); // decode the sounds now, so they're ready the moment the ice breaks
+for(const ev of ['pointerdown','pointerup','touchend','click','keydown'])addEventListener(ev,unlock,{capture:true,passive:true});
+function sfx(k){if(!soundOn||!actx||!buf[k])return;try{if(actx.state!=='running')actx.resume();const s=actx.createBufferSource();s.buffer=buf[k];const g=actx.createGain();g.gain.value=VOL[k];s.connect(g);g.connect(actx.destination);s.start()}catch(e){}}
 const sndS=$('#sndS');const showSnd=()=>sndS.textContent=soundOn?'On':'Off';showSnd();
 $('#snd').addEventListener('click',()=>{soundOn=!soundOn;store.lset('vs-sound',soundOn?'on':'off');showSnd();});
 
@@ -401,10 +406,12 @@ addEventListener('wheel',e=>{
  if(cur===4&&!rip&&window.City&&City.ready&&pos>=ST[4].len*.97&&(e.ctrlKey||e.target.closest('#world'))){City.setZoom(Math.exp(-clamp(d,-240,240)*(e.ctrlKey?.008:.0018)));return}
  if(!rip)target+=clamp(d,-160,160);
 },{passive:false});
-let ty=null,tid=null;
-addEventListener('pointerdown',e=>{poke();if(e.pointerType!=='mouse'&&state==='story'&&!overlayOpen()&&!e.target.closest('#world,#joy,#hold,.dockwrap,.tv,.overlay')){ty=e.clientY;tid=e.pointerId}});
-addEventListener('pointermove',e=>{if(ty!==null&&e.pointerId===tid){if(!rip)target+=(ty-e.clientY)*2.4;ty=e.clientY;poke()}});
-addEventListener('pointerup',e=>{if(e.pointerId===tid)ty=null});
+let ty=null,tid=null,tv=0,tt0=0;
+const arrived=()=>cur===4&&pos>=ST[4].len*.97; // only then does a drag on the city pan the map
+addEventListener('pointerdown',e=>{poke();if(e.pointerType!=='mouse'&&state==='story'&&!overlayOpen()&&!e.target.closest('#joy,#hold,.dockwrap,.tv,.overlay,#zin,#zout,#restart')&&!(arrived()&&e.target.closest('#world'))){ty=e.clientY;tid=e.pointerId;tv=0;tt0=performance.now()}});
+addEventListener('pointermove',e=>{if(ty!==null&&e.pointerId===tid){const d=(ty-e.clientY)*2.4,n=performance.now();if(!rip)target+=d;tv=tv*.6+.4*d/Math.max(8,n-tt0);tt0=n;ty=e.clientY;poke()}});
+const endTouch=e=>{if(e.pointerId!==tid)return;ty=null;tid=null;if(!rip&&state==='story'&&performance.now()-tt0<90)target+=clamp(tv*260,-900,900);tv=0};
+addEventListener('pointerup',endTouch);addEventListener('pointercancel',endTouch);
 addEventListener('keydown',e=>{
  poke();
  if(e.key==='Escape'){if(overlayOpen())closeOverlays();$('#dock').classList.remove('open');return}
@@ -465,7 +472,7 @@ function openFollow(x,y){
 /* ---------------- city controls ---------------- */
 let jx=0,jy=0,drag=null,moved=0;
 const world=$('#world'),joy=$('#joy');
-world.addEventListener('pointerdown',e=>{if(e.target.closest('.clab'))return;drag={x:e.clientX,y:e.clientY};moved=0;try{world.setPointerCapture(e.pointerId)}catch(_){}});
+world.addEventListener('pointerdown',e=>{if(e.target.closest('.clab'))return;if(e.pointerType!=='mouse'&&!arrived())return;drag={x:e.clientX,y:e.clientY};moved=0;try{world.setPointerCapture(e.pointerId)}catch(_){}});
 world.addEventListener('pointermove',e=>{if(!drag||!window.City)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);City.pan(dx,dy);drag={x:e.clientX,y:e.clientY};poke()});
 world.addEventListener('pointerup',e=>{
  const was=drag;drag=null;if(!was||moved>8||!window.City||!mapActive)return;
