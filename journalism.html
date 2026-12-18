@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journalism portfolio · Vihaan Sengupta</title>
+<meta name="description" content="Vihaan Sengupta, Editor at AVtv, Amador Valley High School's student news channel in Pleasanton, CA. Best segments, how they were made, skills and contact.">
+<meta name="claude:search" content="The journalism portfolio of a high school student broadcast editor in Pleasanton, California. Two of his best video news segments for a school TV channel, a new varsity football coach profile and a rivalry game recap, each with a player, the editing decisions and credits. Sections on what an editor does, a list of skills as outlined chips, and contact details. Black page with red accents and bold expanded headlines, like a sports broadcast package.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.back{position:fixed;left:50%;bottom:18px;translate:-50% 0;z-index:30;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 14px;border-radius:999px;background:#f3f0eb;color:#0b0b0c;text-decoration:none;font-weight:600;box-shadow:0 12px 30px #0006;transition:transform .2s,background .2s}
+.back:hover{transform:translateY(-2px);background:#fff}
+.back svg{width:18px;height:18px}
+
+/* reveal on scroll (only when JS runs, so nothing is ever stuck hidden) */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+/* small section label, same voice as the skills list */
+.lbl{display:flex;align-items:center;gap:12px;font-family:var(--disp);font-stretch:112%;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash);margin-bottom:22px}
+.lbl b{color:var(--red);font-weight:700}
+
+/* hero */
+.jhero{position:relative;overflow:hidden;padding:clamp(130px,16vw,200px) 0 clamp(50px,7vw,90px);background:var(--bg)}
+.jhero #orbs{position:absolute;inset:0;width:100%;height:100%;display:block}
+.jhero .wrap{position:relative;z-index:1;pointer-events:none}
+.jhero .wrap a{pointer-events:auto}
+.jhero h1{font-size:clamp(38px,9.6vw,150px);text-transform:uppercase;line-height:.92}
+.jhero .live{display:inline-flex;align-items:center;gap:12px;font-family:var(--disp);font-stretch:112%;font-weight:800;font-size:clamp(20px,2.2vw,30px);letter-spacing:-.01em;color:var(--ink);margin-bottom:22px}
+.jhero .live i{width:11px;height:11px;border-radius:50%;background:var(--red)}
+.jhero .sub{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);margin-top:clamp(36px,5vw,60px);align-items:end}
+.jhero .sub p{font-size:clamp(18px,1.6vw,21px);margin:0}
+.role{display:flex;flex-wrap:wrap;gap:0 clamp(22px,2.6vw,40px);border-top:1px solid var(--line)}
+.role div{padding:18px 0 0}
+.role b{display:block;font-family:var(--disp);font-stretch:112%;font-weight:900;font-size:clamp(22px,2.2vw,32px);line-height:1;white-space:nowrap}
+.role span{display:block;margin-top:6px;font-size:14px;line-height:1.35;color:var(--ash)}
+@media(max-width:820px){.jhero .sub{grid-template-columns:minmax(0,1fr)}}
+
+/* best segments */
+.best{padding-top:clamp(30px,4vw,50px)}
+.seg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start;padding:clamp(34px,5vw,60px) 0;border-top:1px solid var(--line)}
+.seg .num{font-family:var(--disp);font-stretch:125%;font-weight:900;font-size:15px;color:var(--red);margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.seg .num span{color:var(--ash);font-weight:600;font-stretch:100%}
+.seg h3{font-size:clamp(26px,2.8vw,36px);margin-bottom:16px}
+.seg p{color:#d8d4ce}
+.player{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 30px 70px #0008}
+.player video{width:100%;height:100%;object-fit:cover}
+.player .play{position:absolute;inset:0;display:grid;place-items:center;border:0;cursor:pointer;color:#fff;background:#0000002e;font:inherit}
+.player .play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.player .play:hover img{transform:scale(1.03)}
+.player .pb{display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:600;font-size:15px;text-shadow:0 1px 12px #000a}
+.player .pb i{width:68px;height:68px;box-shadow:0 10px 30px #0006;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .2s,background .2s}
+.player .pb i::after{content:"";border-left:18px solid #0b0b0c;border-block:11px solid transparent;margin-left:5px}
+.player .play:hover .pb i{transform:scale(1.06);background:var(--ink)}
+.player .len{position:absolute;right:12px;top:12px;font-variant-numeric:tabular-nums;font-size:13.5px;font-weight:500;padding:3px 8px;border-radius:6px;background:#000b}
+.player.on .play{display:none}
+.cut{margin:22px 0 0;padding:16px 0 0 18px;border-left:3px solid var(--red);font-family:var(--disp);font-stretch:112%;font-weight:700;font-size:clamp(18px,1.6vw,21px);line-height:1.3;color:var(--ink);max-width:34ch}
+.cut small{display:block;font-family:var(--body);font-weight:500;font-size:13px;letter-spacing:.02em;color:var(--ash);margin-bottom:6px}
+.credits{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:24px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:15px}
+.credits dt{color:var(--ash)}.credits dd{margin:0}
+@media(max-width:820px){.seg{grid-template-columns:minmax(0,1fr)}}
+
+/* the job */
+.job{background:var(--bg2)}
+.job .top{display:grid;gap:clamp(22px,3vw,36px);margin-bottom:clamp(44px,6vw,80px)}
+.job .top p{font-size:clamp(18px,1.5vw,20px);margin:0 0 0 auto;max-width:50ch;color:#d8d4ce}
+.quote{font-family:var(--disp);font-stretch:125%;font-weight:900;font-size:clamp(34px,5.6vw,80px);line-height:.98;letter-spacing:-.015em;margin:0}
+.quote em{font-style:normal;color:var(--red)}
+.chap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.6vw,36px)}
+.chap div{border-top:2px solid #ffffff22;padding-top:20px}
+.chap div:first-child{border-color:var(--red)}
+.chap .n{font-family:var(--disp);font-stretch:125%;font-weight:900;font-size:14px;color:var(--ash)}
+.chap h3{font-size:clamp(21px,2vw,25px);margin:8px 0 12px}
+.chap p{font-size:16px;color:var(--ash);margin:0}
+@media(max-width:980px){.chap{grid-template-columns:repeat(2,minmax(0,1fr))}.job .top p{margin-left:0}}
+@media(max-width:560px){.chap{grid-template-columns:minmax(0,1fr)}}
+
+
+/* the role */
+.lead{padding-bottom:clamp(60px,8vw,110px)}
+.leadgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center}
+.lead h2{margin-bottom:26px}
+.lead p{color:#d8d4ce;font-size:clamp(17px,1.4vw,19px)}
+.org{display:flex;flex-direction:column;gap:12px}
+.tier{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:18px;padding:20px 22px;border:1px solid #ffffff1c;border-radius:14px;background:#ffffff05}
+.tier h3{font-size:clamp(19px,1.7vw,23px);display:flex;align-items:center;gap:10px}
+.tier p{margin:4px 0 0;font-size:14.5px;line-height:1.45;color:var(--ash)}
+.tier .tn{font-family:var(--disp);font-stretch:125%;font-weight:900;font-size:14px;color:var(--red);padding-top:5px}
+.tier:first-child{border-color:#ff2b1c66}
+.you{font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:.02em;padding:3px 9px;border-radius:999px;background:var(--red);color:#fff}
+.dots{display:flex;gap:6px;-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.dots i{width:12px;height:12px;border-radius:50%;background:#ffffff3a}
+.dots i.r{background:var(--red)}
+.org .link{width:2px;height:22px;margin-left:34px;background:#ffffff26}
+@media(max-width:900px){.leadgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.tier{grid-template-columns:minmax(0,1fr)}.dots{display:none}}
+
+/* the craft: one pinned scroll scene */
+.craft{position:relative;height:290vh;padding:0;background:var(--bg2)}
+.craft .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.ctop{position:relative;z-index:2;padding-top:clamp(92px,12vh,130px)}
+.craft .l2{opacity:var(--l2,0);display:inline-block;transform:translateY(calc((1 - var(--l2,0)) * 18px))}
+.bin{position:absolute;inset:0;z-index:1}
+.tile{position:absolute;left:0;top:0;border-radius:6px;background:url(assets/bin.jpg) no-repeat;background-size:600% 400%;will-change:transform,opacity;transform-origin:0 0}
+.tile.k::after{content:"";position:absolute;inset:-3px;border:2px solid var(--red);border-radius:8px;opacity:var(--ko,0)}
+.bin .head{position:absolute;top:0;width:2px;background:var(--red);opacity:0}
+.bin .head::before{content:"";position:absolute;left:-6px;top:-9px;border-top:9px solid var(--red);border-inline:7px solid transparent}
+.bin .bar{position:absolute;height:3px;border-radius:3px;background:var(--red);transform-origin:0 50%}
+.bin .tag{position:absolute;font-size:13px;font-weight:600;color:var(--ash);white-space:nowrap}
+.bin .tag.fin{color:var(--ink)}
+.job .intro{font-size:clamp(19px,1.8vw,24px);line-height:1.5;color:#d8d4ce;max-width:46ch;margin:0 0 clamp(40px,5vw,64px)}
+@media (prefers-reduced-motion:reduce){.craft{height:auto}.craft .pin{position:relative;height:auto;min-height:100vh}}
+
+/* about */
+.about{padding-top:clamp(40px,5vw,70px)}
+.abgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:end;border-top:1px solid var(--line);padding-top:clamp(36px,5vw,60px)}
+.about h2{font-size:clamp(38px,4.3vw,62px);line-height:.95;text-transform:uppercase}
+.about .cls{margin:16px 0 0;font-weight:600;font-size:clamp(16px,1.4vw,19px);color:var(--red)}
+.about p{color:#d8d4ce;font-size:clamp(17px,1.4vw,19px)}
+@media(max-width:820px){.abgrid{grid-template-columns:minmax(0,1fr)}}
+/* skills */
+.skills .chips{display:flex;flex-wrap:wrap;gap:10px}
+.skills .chips span{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:2px solid #6f685e;font-family:var(--disp);font-stretch:100%;font-weight:600;font-size:clamp(16px,1.5vw,20px);color:var(--ink);transition:border-color .2s,color .2s}
+.skills .chips span:hover{border-color:var(--red)}
+.skills .groups{display:grid;grid-template-columns:minmax(0,1fr);gap:34px}
+
+/* more */
+.next .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+
+/* contact */
+.contact{background:var(--ink);color:#0b0b0c}
+.contact .grid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(30px,6vw,90px);align-items:start}
+.contact h2{font-size:clamp(48px,8vw,120px);line-height:.9;text-transform:uppercase}
+.contact h2 span{color:var(--red)}
+.contact .where{display:flex;align-items:center;gap:10px;margin-top:26px;font-weight:600;font-size:17px}
+.contact .where i{width:9px;height:9px;border-radius:50%;background:var(--red)}
+.contact .lbl{color:#6d6862}
+.rows{list-style:none;margin:0;padding:0;border-top:2px solid #0b0b0c}
+.rows li{border-bottom:1px solid #0b0b0c26;display:flex;align-items:center}
+.rows a,.rows .row{flex:1;display:grid;grid-template-columns:120px minmax(0,1fr) auto;align-items:center;gap:16px;padding:20px 0;text-decoration:none;color:inherit}
+.rows .k{font-size:14px;color:#6d6862;font-weight:500}
+.rows .v{font-family:var(--disp);font-stretch:108%;font-weight:800;font-size:clamp(17px,1.65vw,24px);line-height:1.15;overflow-wrap:break-word}
+.rows svg{width:22px;height:22px;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.rows .v.em{font-stretch:100%;font-size:clamp(16px,1.45vw,21px)}
+.rows a:hover .v{color:var(--red)}
+.rows a:hover svg{transform:translate(3px,-3px)}
+.rows .copy{flex:none;margin-left:12px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #0b0b0c40;background:none;font:600 13px var(--body);color:#0b0b0c;cursor:pointer}
+.rows .copy:hover{border-color:#0b0b0c}
+.contact :focus-visible{outline-color:#0b0b0c}
+@media(max-width:860px){.contact .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.rows a,.rows .row{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:16px 0}.rows .k{grid-column:1/-1}}
+footer{padding-bottom:96px}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="back" href="index.html#newsroom" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back to where you were</a>
+<nav class="nav" aria-label="Main">
+  <a class="me" href="index.html"><i></i>Vihaan Sengupta</a>
+  <ul>
+    <li><a href="journalism.html" aria-current="page">Journalism</a></li>
+    <li class="opt"><a href="index.html#builds">Builds</a></li>
+    <li class="opt"><a href="index.html#intro">TKS &amp; school</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="jhero">
+  <canvas id="orbs" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="live"><i></i>Vihaan Sengupta</div>
+    <h1>Journalism<br><span class="red">portfolio</span></h1>
+    <div class="sub">
+      <p>I'm an editor at AVtv, Amador Valley's student news channel. Below are my two best segments, and what I bring to the program beyond them.</p>
+      <div class="role">
+        <div><b>Vihaan Sengupta</b><span>Class of 2029 · Amador Valley High School</span></div>
+        <div><b>Editor</b><span>at AVtv</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="best" aria-labelledby="best-h">
+  <div class="wrap">
+    <div class="lbl rv" id="best-h"><b>01</b>My best segments</div>
+    <div id="segs"></div>
+  </div>
+</section>
+
+<section class="lead" aria-labelledby="lead-h">
+  <div class="wrap">
+    <div class="lbl rv"><b>02</b>At AVtv</div>
+    <div class="leadgrid">
+      <div>
+        <h2 class="rv" id="lead-h">Around the<br><span class="red">newsroom.</span></h2>
+        <p class="rv">My own segments are one part of what I do at AVtv. The rest goes into the program and the people in it.</p>
+      </div>
+      <div class="org">
+        <div class="tier rv"><span class="tn">01</span><div><h3>Our staff's segments</h3><p>I assign segments and other work to staff, and they report to me while they make them.</p></div></div>
+        <div class="tier rv"><span class="tn">02</span><div><h3>Stories for the whole school</h3><p>My coach profile introduced Amador to its new varsity football coach, and the rivalry recap brought the season's biggest game to everyone who missed it.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="craft" id="craft" aria-labelledby="craft-h">
+  <div class="pin">
+    <div class="wrap ctop">
+      <div class="lbl"><b>03</b>The craft</div>
+      <h2 class="quote" id="craft-h"><span class="l1">Hours of footage in.</span><br><em class="l2">About a minute out.</em></h2>
+    </div>
+    <div class="bin" id="bin" aria-hidden="true"><span class="tag raw">Raw footage</span><span class="tag fin">Rivalry Recap · final cut · 1:04</span><div class="head"></div><div class="bar"></div></div>
+  </div>
+</section>
+
+<section class="skills" aria-labelledby="sk-h">
+  <div class="wrap">
+    <div class="lbl rv" id="sk-h"><b>04</b>Skills</div>
+    <div class="chips rv">
+      <span>DaVinci Resolve</span><span>Final Cut Pro</span><span>Premiere Pro</span><span>Live broadcasting</span><span>Interviewing</span><span>Scriptwriting</span><span>Broadcast graphics</span><span>Ad design</span><span>Motion design</span><span>Launch videos</span><span>Short-form video</span><span>Social media</span><span>AI video tools</span><span>Web design</span>
+    </div>
+  </div>
+</section>
+
+<section class="next" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv">There's more<br>than journalism.</h2>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn" href="index.html#builds">See what I build</a>
+      <a class="btn ghost" href="index.html#newsroom" data-back>Back to the story</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="ct-h">
+  <div class="wrap grid">
+    <div>
+      <div class="lbl"><b>05</b>Contact</div>
+      <h2 id="ct-h">Let's<br><span>talk.</span></h2>
+      <div class="where"><i></i>Pleasanton, CA</div>
+    </div>
+    <ul class="rows" id="rows">
+      <li><a href="https://www.linkedin.com/in/vihaan-sengupta-b51994428/" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">Vihaan Sengupta</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+      <li><a href="https://www.youtube.com/@AmadorValleyTV" target="_blank" rel="noopener"><span class="k">AVtv on YouTube</span><span class="v">@AmadorValleyTV</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+      <li><div class="row"><span class="k">Based in</span><span class="v">Pleasanton, California</span><span></span></div></li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Vihaan Sengupta · Amador Valley High School · Pleasanton, CA</span><span class="muted">Built from scratch, December 2026</span></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const segs=[
+ {tag:'Sports · Profile',title:'Meet the new varsity football coach',src:'assets/coach.mp4',poster:'assets/coach.jpg',len:'0:52',
+  body:['Duncan Burgermeister had just been hired as head coach of Amador\'s varsity football team, and most students knew nothing about him. I sat down with him on the field to find out who he is.',
+        'I asked what he\'d already changed on the team, what his coaching philosophy is (and what happens when things go wrong), where he\'d coached before, and why football in the first place. Then I wrote narration that sets up each answer and cut it with practice and game footage.'],
+  cut:'Get his name on screen early, then let his answers carry it.',
+  credits:[['Pitch to final cut','Vihaan Sengupta'],['Outlet','AVtv'],['Runtime','0:52']]},
+ {tag:'Sports · Recap',title:'Rivalry Recap: Amador vs. Foothill',src:'assets/rivalry.mp4',poster:'assets/rivalry.jpg',len:'1:04',
+  body:['The crosstown rivalry game is the biggest night of the football season in Pleasanton. I covered it from the sideline: the big plays, the student section, the cheer team, and Amador with the trophy at the final whistle.',
+        'A recap lives or dies on pacing, so this one moves fast. The hard part was filming a night game on the move and still getting clean shots of the moments that mattered.'],
+  cut:'Open on the trophy, then show how they got there.',
+  credits:[['Voiceover','Hudson Gray'],['Pitch, camera, script, edit','Vihaan Sengupta'],['Outlet','AVtv'],['Runtime','1:04']]}
+];
+document.getElementById('segs').innerHTML=segs.map((s,i)=>`
+ <article class="seg">
+  <div class="player rv">
+   <video playsinline preload="none" poster="${s.poster}" src="${s.src}"></video>
+   <button class="play" aria-label="Play ${esc(s.title)}"><img src="${s.poster}" alt=""><span class="pb"><i></i>Watch</span><span class="len">${s.len}</span></button>
+  </div>
+  <div class="rv">
+   <div class="num">0${i+1}<span>${esc(s.tag)}</span></div>
+   <h3>${esc(s.title)}</h3>
+   ${s.body.map(p=>`<p>${esc(p)}</p>`).join('')}
+   <p class="cut"><small>The editing call</small>${esc(s.cut)}</p>
+   <dl class="credits">${s.credits.map(c=>`<dt>${esc(c[0])}</dt><dd>${esc(c[1])}</dd>`).join('')}</dl>
+  </div>
+ </article>`).join('');
+document.querySelectorAll('.player').forEach(p=>{const v=p.querySelector('video'),b=p.querySelector('.play');
+ b.addEventListener('click',()=>{document.querySelectorAll('.player.on video').forEach(o=>{if(o!==v)o.pause()});p.classList.add('on');v.controls=true;v.play().catch(()=>{});v.focus()})});
+
+// email and phone are assembled here so they aren't sitting in the page source for scrapers
+const u='vihaansengupta2011',d='gmail.com',ph=['408','513','7569'];
+const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+const rows=document.getElementById('rows'),em=u+'@'+d;
+rows.insertAdjacentHTML('afterbegin',
+ `<li><a href="mailto:${em}"><span class="k">Email</span><span class="v em">${u}@<wbr>${d}</span>${arrow}</a><button class="copy" type="button">Copy</button></li>`+
+ `<li><a href="tel:+1${ph.join('')}"><span class="k">Phone</span><span class="v">(${ph[0]}) ${ph[1]}-${ph[2]}</span>${arrow}</a></li>`);
+const cp=rows.querySelector('.copy');
+cp.addEventListener('click',()=>{const done=()=>{cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy',1600)};
+ if(navigator.clipboard)navigator.clipboard.writeText(em).then(done,()=>{});else done()});
+
+
+// the craft: hours of footage get cut down to the final minute (the page's one scroll scene)
+(()=>{
+ const sec=document.getElementById('craft'),bin=document.getElementById('bin');if(!sec)return;
+ const KEEP=[0,3,10,14,19,23],N=24,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const tiles=[];for(let i=0;i<N;i++){const t=document.createElement('div');t.className='tile'+(KEEP.includes(i)?' k':'');
+  t.style.backgroundPosition=`${(i%6)*20}% ${Math.floor(i/6)*33.333}%`;bin.appendChild(t);tiles.push(t)}
+ const head=bin.querySelector('.head'),bar=bin.querySelector('.bar'),raw=bin.querySelector('.raw'),fin=bin.querySelector('.fin'),top=sec.querySelector('.ctop');
+ const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ss=v=>v*v*(3-2*v);
+ let L=null;
+ function layout(){
+  const W=bin.clientWidth,H=bin.clientHeight,mob=W<700,g=mob?6:10;
+  const gut=Math.min(48,Math.max(18,W*.04)),x0=gut,usable=Math.min(W-2*gut,1240-2*gut);
+  const cols=W>640?6:4,rows=N/cols;
+  const y0=top.offsetTop+top.offsetHeight+(mob?26:34),yMax=H-(mob?110:100);
+  let tw=(usable-(cols-1)*g)/cols,th=tw*9/16;
+  const fitH=(yMax-y0-(rows-1)*g)/rows;if(th>fitH){th=Math.max(20,fitH);tw=th*16/9}
+  const gx=(W-(cols*tw+(cols-1)*g))/2;
+  const grid=tiles.map((_,i)=>[gx+(i%cols)*(tw+g),y0+Math.floor(i/cols)*(th+g)]);
+  const kg=mob?6:10,kw=Math.min(mob?(usable-5*kg)/6:160,(usable-5*kg)/6),kh=kw*9/16,kx=(W-(6*kw+5*kg))/2,ky=y0+(rows*th+(rows-1)*g-kh)/2-10;
+  const line=KEEP.map((_,k)=>[kx+k*(kw+kg),ky]);
+  tiles.forEach(t=>{t.style.width=tw+'px';t.style.height=th+'px'});
+  L={W,H,tw,th,grid,line,kw,kh,kx,ky,cols,gx,gy:y0,gw:cols*tw+(cols-1)*g,gh:rows*th+(rows-1)*g,span:6*kw+5*kg};
+  raw.style.left=gx+'px';raw.style.top=(y0-24)+'px';
+  fin.style.left=kx+'px';fin.style.top=(ky+kh+14)+'px';
+  bar.style.left=kx+'px';bar.style.top=(ky+kh+6)+'px';bar.style.width=L.span+'px';
+  head.style.top=(y0-8)+'px';head.style.height=(L.gh+16)+'px';
+ }
+ function draw(){
+  if(!L)layout();
+  const r=sec.getBoundingClientRect(),run=sec.offsetHeight-innerHeight;
+  const p=RM?1:cl(-r.top/Math.max(1,run));
+  const a=ss(cl(p/.22)),c=cl((p-.28)/.32),m=ss(cl((p-.62)/.28));
+  const hx=L.gx+c*L.gw;
+  head.style.left=hx+'px';head.style.opacity=(Math.sin(Math.PI*c)>0?Math.min(1,Math.sin(Math.PI*c)*3):0).toFixed(3);
+  raw.style.opacity=(a*(1-m)).toFixed(3);fin.style.opacity=ss(cl((m-.6)/.4)).toFixed(3);
+  bar.style.transform=`scaleX(${ss(cl((m-.4)/.6)).toFixed(4)})`;
+  sec.style.setProperty('--l2',ss(cl((m-.45)/.55)).toFixed(3));
+  tiles.forEach((t,i)=>{
+   const [x,y]=L.grid[i],k=KEEP.indexOf(i),enter=ss(cl(a*1.6-i/N*.6));
+   const passed=hx>x+L.tw*.5?1:0,dec=ss(cl((hx-(x+L.tw*.5))/(L.tw*1.2)));
+   let tx=x,ty=y+(1-enter)*40,s=.9+enter*.1,o=enter;
+   if(k<0){o*=1-dec*.82;ty+=dec*10;s-=dec*.06;o*=1-m;t.style.filter=dec>.01?`grayscale(${dec.toFixed(2)}) brightness(${(1-dec*.35).toFixed(2)})`:''}
+   else{t.style.setProperty('--ko',(dec*(1-m*.6)).toFixed(3));
+    const [lx,ly]=L.line[k];tx=x+(lx-x)*m;ty=ty+(ly-ty)*m;s=s+(L.kw/L.tw-s)*m}
+   t.style.opacity=o.toFixed(3);
+   t.style.transform=`translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${s.toFixed(4)})`;
+  });
+ }
+ let q=false;const req=()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;draw()})}};
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',()=>{L=null;req()});
+ document.fonts&&document.fonts.ready.then(()=>{L=null;req()});
+ draw();
+})();
+
+// reveal on scroll
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+}
+</script>
+<script>
+{const ok=['hook','content','newsroom','intro','builds'];let id='newsroom';
+try{const l=JSON.parse(sessionStorage.getItem('vs-last')||'null');if(l&&ok.includes(l.id))id=l.id}catch(e){}
+document.querySelectorAll('[data-back]').forEach(a=>a.href='index.html#'+id);}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="hero.js"></script>
+</body>
+</html>
